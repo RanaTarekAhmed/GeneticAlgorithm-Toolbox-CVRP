@@ -5,4 +5,6 @@ set(CMAKE_CXX_STANDARD 20)
 
 add_executable(crossover main.cpp
         MultiPointCrossover.cpp
-        MultiPointCrossover.h)
+        MultiPointCrossover.h
+        CrossoverStrategy.cpp
+        CrossoverStrategy.h)

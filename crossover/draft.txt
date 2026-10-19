@@ -1,0 +1,36 @@
+
+The pc logic
+------------
+vector<vector<int> > multiPointCrossover(vector<vector<int> > representaion, double pc, int r1) {
+    vector<vector<int> > result;
+
+    for (int i = 0; i + 1 < representaion.size(); i += 2) {
+        uniform_real_distribution<double> dist2(0.0, 1.0);
+
+        double r2 = dist2(gen);
+
+        if (r2 <= pc) {
+            int l = representaion[0].size();
+            set<int> positions = generatePosition(l, r1);
+
+            auto p1 = representaion[i];
+            auto p2 = representaion[i + 1];
+
+            vector<int> child1 = makeCrossover(p1, p2, positions);
+            vector<int> child2 = makeCrossover(p2, p1, positions);
+
+            result.push_back(child1);
+            result.push_back(child2);
+        }
+        else {
+            result.push_back(representaion[i]);
+            result.push_back(representaion[i+1]);
+        }
+    }
+
+    if (representaion.size() % 2 == 1) {
+        result.push_back(representaion.back());
+    }
+
+    return result;
+}

@@ -9,47 +9,16 @@ using namespace std;
 random_device rd;
 mt19937 gen(rd());
 
-vector<vector<int> > multiPointCrossover(vector<vector<int> > representaion, double pc, int r1) {
-    vector<vector<int> > result;
 
-    for (int i = 0; i + 1 < representaion.size(); i += 2) {
-        uniform_real_distribution<double> dist2(0.0, 1.0);
-
-        double r2 = dist2(gen);
-
-        if (r2 <= pc) {
-            int l = representaion[0].size();
-            set<int> positions = generatePosition(l, r1);
-
-            auto p1 = representaion[i];
-            auto p2 = representaion[i + 1];
-
-
-            vector<int> child1 = makeCrossover(p1, p2, positions);
-            vector<int> child2 = makeCrossover(p2, p1, positions);
-
-            result.push_back(child1);
-            result.push_back(child2);
-        }
-        else {
-            result.push_back(representaion[i]);
-            result.push_back(representaion[i+1]);
-
-        }
-
-
+MultiPointCrossover::MultiPointCrossover(int r) : r(r) {
+    if (r < 1) {
+        throw invalid_argument("r must be >= 1");
     }
-
-    if (representaion.size() % 2 == 1) {
-        result.push_back(representaion.back());
-    }
-
-
-    return result;
 }
 
 
-set<int> generatePosition(int l, int r1) {
+
+set<int> MultiPointCrossover::generatePosition(int l, int r1) {
     set<int> positions;
     uniform_int_distribution<int> dist(1, l - 1);
 
@@ -62,19 +31,38 @@ set<int> generatePosition(int l, int r1) {
     return positions;
 }
 
-vector<int> makeCrossover(vector<int> p1, vector<int> p2, set<int> positions) {
-    vector<int> child;
-
-    bool replaced = false;
-    for (int j = 0; j < p1.size(); j++) {
-        if (positions.find(j) != positions.end()) {
-            replaced = !replaced;
-        }
-        if (!replaced) {
-            child.push_back(p1[j]);
-        } else {
-            child.push_back(p2[j]);
-        }
+vector<vector<int> > MultiPointCrossover::makeCrossover(vector<int> p1, vector<int> p2) {
+    if (p1.size() != p2.size()) {
+        throw invalid_argument("Both parents must have the same size");
     }
-    return child;
+
+    if (r >= p1.size()) {
+        throw invalid_argument("Invalid number of crossover point( r must be in range 1 - (l-1) ) ");
+    }
+
+    if (p1.empty() || p2.empty()) {
+        throw invalid_argument("Parents can not be empty");
+    }
+
+    std::set<int> positions = generatePosition(p1.size(), r);
+    vector<vector<int> > result;
+
+    for (int i = 0; i < 2; i++) {
+        vector<int> child;
+
+        bool replaced = false;
+        for (int j = 0; j < p1.size(); j++) {
+            if (positions.find(j) != positions.end()) {
+                replaced = !replaced;
+            }
+            if (!replaced) {
+                child.push_back(p1[j]);
+            } else {
+                child.push_back(p2[j]);
+            }
+        }
+        swap(p1, p2);
+        result.push_back(child);
+    }
+    return result;
 }

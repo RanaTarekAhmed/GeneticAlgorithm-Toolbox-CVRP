@@ -6,12 +6,19 @@
 #define CROSSOVER_MULTIPOINTCROSSOVER_H
 #include <set>
 
+#include "CrossoverStrategy.h"
 
-class MultiPointCrossover {
+
+class MultiPointCrossover : public CrossoverStrategy {
+private:
+    int r;
+    std::set<int> generatePosition(int l, int r1);
+
+public :
+    explicit MultiPointCrossover(int r);
+
+    std::vector<std::vector<int> > makeCrossover(std::vector<int> p1,
+                                                 std::vector<int> p2) override;
 };
-std::vector<std::vector<int>>  multiPointCrossover(std::vector<std::vector<int> > representaion , double pc , int r1);
-
-std::set< int> generatePosition(int l, int r1);
-std::vector<int> makeCrossover(std::vector<int> p1, std::vector<int> p2 , std::set<int> positions);
 
 #endif //CROSSOVER_MULTIPOINTCROSSOVER_H

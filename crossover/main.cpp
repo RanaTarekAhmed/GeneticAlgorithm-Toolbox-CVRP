@@ -12,32 +12,25 @@ void printChromosome(const vector<int>& chromosome) {
 }
 
 int main() {
-    vector<vector<int>> representaion = {
-        {1, 2, 3, 4, 5, 6, 7, 8},
-        {8, 7, 6, 5, 4, 3, 2, 1},
-        {1, 3, 5, 7, 2, 4, 6, 8},
-        {8, 6, 4, 2, 7, 5, 3, 1}
-    };
+    vector<int> p1 = {1, 2, 3, 4, 5, 6, 7, 8};
+    vector<int> p2 = {8, 7, 6, 5, 4, 3, 2, 1};
 
-    double pc = 1.0;
-    int r1 = 2;
+    // Number of crossover points
+    MultiPointCrossover crossover(1);
 
-    cout << "Original Population:\n";
+    cout << "Parent 1: ";
+    printChromosome(p1);
 
-    for (int i = 0; i < representaion.size(); i++) {
-        cout << "Parent " << i + 1 << ": ";
-        printChromosome(representaion[i]);
-    }
+    cout << "Parent 2: ";
+    printChromosome(p2);
 
-    vector<vector<int>> result =
-        multiPointCrossover(representaion, pc, r1);
+    vector<vector<int>> children = crossover.makeCrossover(p1, p2);
 
-    cout << "\nOffspring Population:\n";
+    cout << "\nChild 1: ";
+    printChromosome(children[0]);
 
-    for (int i = 0; i < result.size(); i++) {
-        cout << "Offspring " << i + 1 << ": ";
-        printChromosome(result[i]);
-    }
+    cout << "Child 2: ";
+    printChromosome(children[1]);
 
     return 0;
 }
