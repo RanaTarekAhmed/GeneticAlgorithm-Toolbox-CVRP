@@ -6,16 +6,16 @@
 #include <set>
 using namespace std;
 
-random_device rd;
-mt19937 gen(rd());
-
+namespace {
+    random_device rd;
+    mt19937 gen(rd());
+}
 
 MultiPointCrossover::MultiPointCrossover(int r) : r(r) {
     if (r < 1) {
         throw invalid_argument("r must be >= 1");
     }
 }
-
 
 
 set<int> MultiPointCrossover::generatePosition(int l, int r1) {
