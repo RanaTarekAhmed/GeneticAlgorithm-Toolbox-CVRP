@@ -11,14 +11,15 @@ namespace {
     mt19937 gen(rd());
 }
 
-MultiPointCrossover::MultiPointCrossover(int r) : r(r) {
+template <typename T>
+MultiPointCrossover<T>::MultiPointCrossover(int r) : r(r) {
     if (r < 1) {
         throw invalid_argument("r must be >= 1");
     }
 }
 
-
-set<int> MultiPointCrossover::generatePosition(int l, int r1) {
+template <typename T>
+set<int> MultiPointCrossover<T>::generatePosition(int l, int r1) {
     set<int> positions;
     uniform_int_distribution<int> dist(1, l - 1);
 
@@ -31,24 +32,26 @@ set<int> MultiPointCrossover::generatePosition(int l, int r1) {
     return positions;
 }
 
-vector<vector<int> > MultiPointCrossover::makeCrossover(vector<int> p1, vector<int> p2) {
+template <typename T>
+vector<Chromosome<T>> MultiPointCrossover<T>::makeCrossover(const Chromosome<T>& p1,const Chromosome<T>& p2) {
     if (p1.size() != p2.size()) {
         throw invalid_argument("Both parents must have the same size");
-    }
-
-    if (r >= p1.size()) {
-        throw invalid_argument("Invalid number of crossover point( r must be in range 1 - (l-1) ) ");
     }
 
     if (p1.empty() || p2.empty()) {
         throw invalid_argument("Parents can not be empty");
     }
 
-    std::set<int> positions = generatePosition(p1.size(), r);
-    vector<vector<int> > result;
+    if (r >= p1.size()) {
+        throw invalid_argument("Invalid number of crossover point( r must be in range 1 - (l-1) ) ");
+    }
+
+
+    set<int> positions = generatePosition(p1.size(), r);
+    vector<Chromosome<T>> result;
 
     for (int i = 0; i < 2; i++) {
-        vector<int> child;
+        vector<T> child;
 
         bool replaced = false;
         for (int j = 0; j < p1.size(); j++) {
@@ -56,13 +59,13 @@ vector<vector<int> > MultiPointCrossover::makeCrossover(vector<int> p1, vector<i
                 replaced = !replaced;
             }
             if (!replaced) {
-                child.push_back(p1[j]);
+                child.push_back(p1.get_genes()[j]);
             } else {
-                child.push_back(p2[j]);
+                child.push_back(p2.get_genes()[j]);
             }
         }
         swap(p1, p2);
-        result.push_back(child);
+        result.push_back(Chromosome<T>(child));
     }
     return result;
 }

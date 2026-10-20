@@ -15,13 +15,14 @@ namespace {
     mt19937 gen(rd());
 }
 
-pair<int, int> OrderCrossover::generatePosition(int l) {
+template <typename T>
+pair<int, int> OrderCrossover<T>::generatePosition(int l) {
     uniform_int_distribution<int> dist(0, l - 1);
 
     int pos1 = dist(gen);
     int pos2 = dist(gen);
 
-    while (pos1 == pos2 || (pos1 == 0 && pos2 == l-1) || (pos2 == 0 && pos1 == l-1)) {
+    while (pos1 == pos2 || (pos1 == 0 && pos2 == l - 1) || (pos2 == 0 && pos1 == l - 1)) {
         pos2 = dist(gen);
         pos1 = dist(gen);
     }
@@ -33,7 +34,8 @@ pair<int, int> OrderCrossover::generatePosition(int l) {
     return make_pair(pos1, pos2);
 }
 
-vector<vector<int> > OrderCrossover::makeCrossover(vector<int> p1, vector<int> p2) {
+template <typename T>
+vector<Chromosome<T>> OrderCrossover<T>::makeCrossover(const Chromosome<T>& p1,const Chromosome<T>& p2) {
     if (p1.size() != p2.size()) {
         throw invalid_argument("Both parents must have the same size");
     }
@@ -42,33 +44,31 @@ vector<vector<int> > OrderCrossover::makeCrossover(vector<int> p1, vector<int> p
         throw invalid_argument("Chromosomes must have at least two elements");
     }
     pair<int, int> positions = generatePosition(p1.size());
-    vector<vector<int> > result;
+    vector<Chromosome<T>> result;
 
     for (int i = 0; i < 2; i++) {
-        vector<int> child(p1.size());
+        vector<T> child(p1.size());
 
-        set<int> s;
-        // put the same window from parent to child
+        set<T> s;
+        // Put the same window from parent to child
         for (int j = positions.first; j <= positions.second; j++) {
-            child[j] = p1[j];
-            s.insert(p1[j]);
+            child[j] = p1.get_genes()[j];
+            s.insert(p1.get_genes()[j]);
         }
 
         int j = (positions.second + 1) % p2.size();
         int k = j;
 
         while (s.size() < p2.size()) {
-            if (!s.contains(p2[j])) {
-
-                child[k] = p2[j];
-                s.insert(p2[j]);
-                k = (k+1) % child.size();
-
+            if (!s.contains(p2.get_genes()[j])) {
+                child[k] = p2.get_genes()[j];
+                s.insert(p2.get_genes()[j]);
+                k = (k + 1) % child.size();
             }
 
-            j = (j+1) % p2.size();
+            j = (j + 1) % p2.size();
         }
-        result.push_back(child);
+        result.push_back(Chromosome<T>(child));
         swap(p1, p2);
     }
     return result;

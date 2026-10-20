@@ -5,20 +5,16 @@
 #ifndef CROSSOVER_MULTIPOINTCROSSOVER_H
 #define CROSSOVER_MULTIPOINTCROSSOVER_H
 #include <set>
-
 #include "../CrossoverStrategy.h"
 
-
-class MultiPointCrossover : public CrossoverStrategy {
-private:
+template <typename T>
+class MultiPointCrossover : public CrossoverStrategy<T> {
     int r;
     std::set<int> generatePosition(int l, int r1);
 
-public :
+public:
     explicit MultiPointCrossover(int r);
-
-    std::vector<std::vector<int> > makeCrossover(std::vector<int> p1,
-                                                 std::vector<int> p2) override;
+    std::vector<Chromosome<T>> makeCrossover(const Chromosome<T>& p1,const Chromosome<T>& p2) override;
 };
 
-#endif //CROSSOVER_MULTIPOINTCROSSOVER_H
+#endif // CROSSOVER_MULTIPOINTCROSSOVER_H

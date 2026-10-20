@@ -4,6 +4,6 @@
 
 #include "floating_point_mutation_method.h"
 
-void floating_point_mutation_method::mutate()
+void floating_point_mutation_method::mutate(Chromosome<double> &chromosome)
 {
 }

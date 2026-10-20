@@ -5,11 +5,15 @@
 #ifndef PROJECT_SELECTION_METHOD_H
 #define PROJECT_SELECTION_METHOD_H
 
+#include "../chromosome_representation_methods/Chromosome.h"
+#include <vector>
+
+template <typename T>
 class selection_method
 {
 public:
-    virtual void select() = 0;
+    virtual vector<Chromosome<T>> select() = 0;
     virtual ~selection_method() = default;
 };
 
-#endif //PROJECT_SELECTION_METHOD_H
+#endif // PROJECT_SELECTION_METHOD_H

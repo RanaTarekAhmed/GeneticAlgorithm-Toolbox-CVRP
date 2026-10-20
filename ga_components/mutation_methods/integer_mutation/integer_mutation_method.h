@@ -4,12 +4,13 @@
 
 #ifndef PROJECT_INTEGER_MUTATION_METHOD_H
 #define PROJECT_INTEGER_MUTATION_METHOD_H
-#include "ga_components\mutation_methods\mutation_method.h"
+#include "../mutation_method.h"
+#include "../../chromosome_representation_methods/Chromosome.h"
 
-class integer_mutation_method : public mutation_method
+class integer_mutation_method : public mutation_method<int>
 {
 public:
-    void mutate() override;
+    void mutate(Chromosome<int> &chromosome) override;
 };
 
 #endif //PROJECT_INTEGER_MUTATION_METHOD_H

@@ -4,11 +4,12 @@
 
 #ifndef PROJECT_MUTATION_METHOD_H
 #define PROJECT_MUTATION_METHOD_H
-
+#include "../chromosome_representation_methods/Chromosome.h"
+template <typename T>
 class mutation_method
 {
 public:
-    virtual void mutate() = 0;
+    virtual void mutate(Chromosome<T>& chromosome) = 0;
     virtual ~mutation_method() = default;
 };
 #endif //PROJECT_MUTATION_METHOD_H

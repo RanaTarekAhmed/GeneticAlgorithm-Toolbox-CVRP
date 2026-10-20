@@ -4,12 +4,13 @@
 
 #ifndef PROJECT_ROULETTE_WHEEL_SELECTION_METHOD_H
 #define PROJECT_ROULETTE_WHEEL_SELECTION_METHOD_H
-#include "ga_components\selection_methods\selection_method.h"
+#include "../selection_method.h"
 
-class roulette_wheel_selection_method:public selection_method
+template <typename T>
+class roulette_wheel_selection_method : public selection_method<T>
 {
 public:
-    void select() override;
+    vector<Chromosome<T>> select() override;
 };
 
 #endif //PROJECT_ROULETTE_WHEEL_SELECTION_METHOD_H

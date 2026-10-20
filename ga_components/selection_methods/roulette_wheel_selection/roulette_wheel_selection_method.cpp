@@ -4,6 +4,7 @@
 
 #include "roulette_wheel_selection_method.h"
 
-void roulette_wheel_selection_method::select()
+template <typename T>
+vector<Chromosome<T>> roulette_wheel_selection_method<T>::select()
 {
 }

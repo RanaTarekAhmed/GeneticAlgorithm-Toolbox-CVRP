@@ -7,10 +7,11 @@
 
 #include "..\selection_method.h"
 
-class tournament_selection_method:public selection_method
+template <typename T>
+class tournament_selection_method:public selection_method<T>
 {
 public:
-    void select() override;
+    vector<Chromosome<T>> select() override;
 };
 
 #endif //PROJECT_TOURNAMENT_SELECTION_METHOD_H

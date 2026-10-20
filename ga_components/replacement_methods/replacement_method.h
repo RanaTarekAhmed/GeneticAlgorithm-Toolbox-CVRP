@@ -5,11 +5,15 @@
 #ifndef PROJECT_REPLACEMENT_METHOD_H
 #define PROJECT_REPLACEMENT_METHOD_H
 
+#include "../chromosome_representation_methods/Chromosome.h"
+#include <vector>
+
+template <typename T>
 class replacement_method
 {
 public:
-    virtual void replace() = 0;
+    virtual vector<Chromosome<T>> replace() = 0;
     virtual ~replacement_method() = default;
 };
 
-#endif //PROJECT_REPLACEMENT_METHOD_H
+#endif // PROJECT_REPLACEMENT_METHOD_H

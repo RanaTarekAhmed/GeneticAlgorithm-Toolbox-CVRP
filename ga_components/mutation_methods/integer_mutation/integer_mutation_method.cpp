@@ -4,6 +4,6 @@
 
 #include "integer_mutation_method.h"
 
-void integer_mutation_method::mutate()
+void integer_mutation_method::mutate(Chromosome<int> &chromosome)
 {
 }

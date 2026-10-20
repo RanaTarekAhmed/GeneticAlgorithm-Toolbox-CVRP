@@ -6,16 +6,12 @@
 #define CROSSOVER_ORDERCROSSOVER_H
 #include "../CrossoverStrategy.h"
 
-
-
-class OrderCrossover: public CrossoverStrategy {
-private:
-    std::pair<int,int> generatePosition(int l);
+template <typename T>
+class OrderCrossover : public CrossoverStrategy<T> {
+    std::pair<int, int> generatePosition(int l);
 
 public:
-    std::vector<std::vector<int> > makeCrossover(std::vector<int> p1,
-                                                 std::vector<int> p2) override;
+    std::vector<Chromosome<T>> makeCrossover(const Chromosome<T>& p1,const Chromosome<T>& p2) override;
 };
 
-
-#endif //CROSSOVER_ORDERCROSSOVER_H
+#endif // CROSSOVER_ORDERCROSSOVER_H

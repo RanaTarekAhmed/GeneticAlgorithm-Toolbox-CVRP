@@ -4,7 +4,8 @@
 
 #include "tournament_selection_method.h"
 
-void tournament_selection_method::select()
+template <typename T>
+vector<Chromosome<T>> tournament_selection_method<T>::select()
 {
 }
 

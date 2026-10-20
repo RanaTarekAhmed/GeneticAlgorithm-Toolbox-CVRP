@@ -3,26 +3,13 @@
 
 #include <functional>
 #include <vector>
+#include <random>
 
-#include "ga_components\chromosome_representation_methods\chromosome_representation.h"
-#include "ga_components\crossover_methods\CrossoverStrategy.h"
-#include "ga_components\mutation_methods\mutation_method.h"
-#include "ga_components\replacement_methods\replacement_method.h"
-#include "ga_components\selection_methods\selection_method.h"
-
-// // for ahmed linux :)
-// #include "ga_components/chromosome_representation_methods/chromosome_representation.h"
-// #include "ga_components/crossover_methods/CrossoverStrategy.h"
-// #include "ga_components/mutation_methods/mutation_method.h"
-// #include "ga_components/replacement_methods/replacement_method.h"
-// #include "ga_components/selection_methods/selection_method.h"
-
-enum chromosome_representation_enum
-{
-    binary,
-    integer,
-    floating_point
-};
+#include "ga_components/chromosome_representation_methods/Chromosome.h"
+#include "ga_components/crossover_methods/CrossoverStrategy.h"
+#include "ga_components/mutation_methods/mutation_method.h"
+#include "ga_components/replacement_methods/replacement_method.h"
+#include "ga_components/selection_methods/selection_method.h"
 
 class ga_config
 {
@@ -67,33 +54,33 @@ public:
     }
 };
 
+template <typename T>
 class ga_toolbox
 {
-    chromosome_representation_enum chromo;
-    selection_method* selection;
-    CrossoverStrategy* crossover;
-    mutation_method* mutation;
-    replacement_method* replacement;
-    std::function<double(const int&)> fitness_function = nullptr;
-    std::function<bool(const chromosome_representation&)> feasibility = nullptr;
+    selection_method<T>* selection;
+    CrossoverStrategy<T>* crossover;
+    mutation_method<T>* mutation;
+    replacement_method<T>* replacement;
+
+    std::function<double(const Chromosome<T>&)> fitness_function = nullptr;
+    std::function<bool(const Chromosome<T>&)> feasibility = nullptr;
+
     ga_config config;
 
-    std::vector<chromosome_representation>* population;
+    std::vector<Chromosome<T>>* population;
 
-    bool is_feasible(const std::function<bool(const chromosome_representation&)>& feasibility);
-    double measure_fitness(const int& sol) const;
+    bool is_feasible(Chromosome<T>& chromosome,const std::function<bool(const Chromosome<T>&)>& feasibility);
+    double measure_fitness(const Chromosome<T>& chromosome) const;
 
 public:
-    ga_toolbox(chromosome_representation_enum c, std::vector<chromosome_representation>* population,
-               const ga_config& config);
+    ga_toolbox(std::vector<Chromosome<T>>* population,
+        const ga_config& config);
 
-    void init_fitness_function(const std::function<double(const chromosome_representation&)>& fitness);
-
-    void set_chromosome_representation(chromosome_representation_enum c);
-    void set_selection_method(selection_method* s);
-    void set_crossover_method(CrossoverStrategy* x);
-    void set_mutation_method(mutation_method* m);
-    void set_replacement_method(replacement_method* r);
+    void init_fitness_function(const std::function<double(const Chromosome<T>&)>& fitness);
+    void set_selection_method(selection_method<T>* s);
+    void set_crossover_method(CrossoverStrategy<T>* x);
+    void set_mutation_method(mutation_method<T>* m);
+    void set_replacement_method(replacement_method<T>* r);
 
     ~ga_toolbox()
     {

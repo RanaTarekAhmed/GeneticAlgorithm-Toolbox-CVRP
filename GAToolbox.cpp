@@ -3,37 +3,37 @@
 #include <functional>
 #include <stdexcept>
 
-ga_toolbox::ga_toolbox(const chromosome_representation_enum c, std::vector<chromosome_representation>* population,
-                       const ga_config& config) : chromo(c), config(config)
+template <typename T>
+ga_toolbox<T>::ga_toolbox(std::vector<Chromosome<T>>* population,
+    const ga_config& config) : config(config), population(population),
+      selection(nullptr), crossover(nullptr), mutation(nullptr), replacement(nullptr)
 {
-    this->population = population;
 }
 
-double ga_toolbox::measure_fitness(const int& sol) const
+template <typename T>
+double ga_toolbox<T>::measure_fitness(const Chromosome<T>& chromosome) const
 {
     if (fitness_function == nullptr)
     {
         throw std::runtime_error("Fitness Function is not defined yet.");
     }
-    return this->fitness_function(sol);
+    return this->fitness_function(chromosome);
 }
 
-bool ga_toolbox::is_feasible(const std::function<bool(const chromosome_representation&)>& feasibility)
+template <typename T>
+bool ga_toolbox<T>::is_feasible(Chromosome<T>& chromosome, const function<bool(const Chromosome<T>&)>& feasibility)
 {
-    // TODO: Implement feasibility checking algorithm
+    return feasibility(chromosome);
 }
 
-void ga_toolbox::init_fitness_function(const std::function<double(const chromosome_representation&)>& fitness)
+template <typename T>
+void ga_toolbox<T>::init_fitness_function(const std::function<double(const Chromosome<T>&)>& fitness)
 {
-    // TODO: define fitness function
+    fitness_function = fitness;
 }
 
-void ga_toolbox::set_chromosome_representation(const chromosome_representation_enum c)
-{
-    this->chromo = c;
-}
-
-void ga_toolbox::set_selection_method(selection_method* s)
+template <typename T>
+void ga_toolbox<T>::set_selection_method(selection_method<T>* s)
 {
     if (s == nullptr)
     {
@@ -43,7 +43,8 @@ void ga_toolbox::set_selection_method(selection_method* s)
     this->selection = s;
 }
 
-void ga_toolbox::set_crossover_method(CrossoverStrategy* x)
+template <typename T>
+void ga_toolbox<T>::set_crossover_method(CrossoverStrategy<T>* x)
 {
     if (x == nullptr)
     {
@@ -53,7 +54,8 @@ void ga_toolbox::set_crossover_method(CrossoverStrategy* x)
     this->crossover = x;
 }
 
-void ga_toolbox::set_mutation_method(mutation_method* m)
+template <typename T>
+void ga_toolbox<T>::set_mutation_method(mutation_method<T>* m)
 {
     if (m == nullptr)
     {
@@ -63,7 +65,8 @@ void ga_toolbox::set_mutation_method(mutation_method* m)
     this->mutation = m;
 }
 
-void ga_toolbox::set_replacement_method(replacement_method* r)
+template <typename T>
+void ga_toolbox<T>::set_replacement_method(replacement_method<T>* r)
 {
     if (r == nullptr)
     {
