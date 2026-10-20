@@ -4,13 +4,14 @@
 #include <functional>
 #include <stdexcept>
 
-ga_toolbox::ga_toolbox(const std::vector<int>& search_space, const int n_generations, const float Pc,
+ga_toolbox::ga_toolbox(chromosome_representation* c, const int n_generations,
+                       const float Pc,
                        const float Pm) :
+    chromo(c),
     Pc(Pc),
     Pm(Pm),
     number_of_generations(n_generations)
 {
-    this->population = search_space;
     population_size = population.size();
 }
 
@@ -23,14 +24,14 @@ double ga_toolbox::measure_fitness(const int& sol) const
     return this->fitness_function(sol);
 }
 
-bool ga_toolbox::is_feasible(const int& sol)
+bool ga_toolbox::is_feasible()
 {
-    return std::find(population.begin(), population.end(), sol) != population.end();
+    // TODO: Implement feasibility checking algorithm
 }
 
-void ga_toolbox::init_fitness_function(const std::function<double(const int&)>& fitness)
+void ga_toolbox::init_fitness_function(const std::function<double(const chromosome_representation&)>& fitness)
 {
-    this->fitness_function = fitness;
+    // TODO: define fitness function
 }
 
 void ga_toolbox::set_chromosome_representation(chromosome_representation* c)

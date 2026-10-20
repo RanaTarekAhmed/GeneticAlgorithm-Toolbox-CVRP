@@ -6,7 +6,7 @@
 #include <vector>
 
 #include "ga_components\chromosome_representation_methods\chromosome_representation.h"
-#include "ga_components\chromosome_representation_methods\binary\binary_representation.h"
+#include "ga_components\chromosome_representation_methods\binary_method\binary_representation.h"
 #include "ga_components\crossover_methods\crossover_method.h"
 #include "ga_components\crossover_methods\multipoint_crossover\multipoint_crossover_method.h"
 #include "ga_components\mutation_methods\mutation_method.h"
@@ -26,19 +26,18 @@ class ga_toolbox
     std::function<double(const int&)> fitness_function = nullptr;
     float Pc;
     float Pm;
-    std::vector<int> population;
-    std::random_device rd;
+    std::vector<chromosome_representation> population;
     int number_of_generations;
     int population_size;
 
-    bool is_feasible(const int& sol);
+    bool is_feasible();
     double measure_fitness(const int& sol) const;
 
 public:
-    ga_toolbox(const std::vector<int>& search_space, int n_generations = 10, float Pc = 0.7,
+    ga_toolbox(chromosome_representation* c, int n_generations = 10, float Pc = 0.7,
                float Pm = 0.01);
 
-    void init_fitness_function(const std::function<double(const int&)>& fitness);
+    void init_fitness_function(const std::function<double(const chromosome_representation&)>& fitness);
 
     void set_chromosome_representation(chromosome_representation* c);
     void set_selection_method(selection_method* s);

@@ -4,13 +4,15 @@
 
 #ifndef PROJECT_INTEGER_REPRESENTATION_H
 #define PROJECT_INTEGER_REPRESENTATION_H
+#include <vector>
+
 #include "..\chromosome_representation.h"
 
-class integer_representation: public chromosome_representation
+class integer_representation : public chromosome_representation
 {
 public:
-    void encode() override;
-    void decode() override;
+    std::vector<int> chromosome;
+    void initialize_chromosome(const int& population_size) override;
 };
 
 #endif //PROJECT_INTEGER_REPRESENTATION_H
