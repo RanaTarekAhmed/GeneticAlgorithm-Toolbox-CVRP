@@ -6,7 +6,7 @@
 #define PROJECT_MULTIPOINT_CROSSOVER_H
 #include "..\crossover_method.h"
 
-class multipoint_crossover : public crossover_method
+class multipoint_crossover_method : public crossover_method
 {
 public:
     std::pair<std::string, std::string> make_crossover(const std::string& parent1,
