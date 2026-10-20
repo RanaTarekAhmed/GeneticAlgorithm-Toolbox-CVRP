@@ -12,7 +12,11 @@ class binary_representation : public chromosome_representation
 {
 public:
     std::vector<bool> chromosome;
-    void initialize_chromosome(const int& population_size) override;
+
+    binary_representation(const std::vector<bool>& chromosome)
+        : chromosome(chromosome)
+    {
+    }
 };
 
 #endif //PROJECT_BINARY_REPRESENTATION_H

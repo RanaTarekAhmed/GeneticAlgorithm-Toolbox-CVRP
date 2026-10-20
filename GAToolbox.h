@@ -2,44 +2,87 @@
 #define PROJECT_GAToolbox_H
 
 #include <functional>
-#include <random>
 #include <vector>
 
 #include "ga_components\chromosome_representation_methods\chromosome_representation.h"
-#include "ga_components\chromosome_representation_methods\binary_method\binary_representation.h"
 #include "ga_components\crossover_methods\crossover_method.h"
-#include "ga_components\crossover_methods\multipoint_crossover\multipoint_crossover_method.h"
 #include "ga_components\mutation_methods\mutation_method.h"
-#include "ga_components\mutation_methods\binary_mutation\binary_mutation_method.h"
 #include "ga_components\replacement_methods\replacement_method.h"
-#include "ga_components\replacement_methods\full_replacement\full_replacement_method.h"
 #include "ga_components\selection_methods\selection_method.h"
-#include "ga_components\selection_methods\tournament_selection\tournament_selection_method.h"
+
+enum chromosome_representation_enum
+{
+    binary,
+    integer,
+    floating_point
+};
+
+class ga_config
+{
+    std::random_device rd;
+    float Pc; // probability of the crossover
+    float Pm; // probability of the mutation
+    int number_of_generations; // take it from user or init
+    int population_size;
+    int r1; // number of the crossover points
+
+public:
+    ga_config(const float pc, const float pm, const int number_of_generations, const int population_size, const int r1)
+        :
+        Pc(pc),
+        Pm(pm),
+        number_of_generations(number_of_generations),
+        population_size(population_size),
+        r1(r1)
+    {
+    }
+
+    ga_config(const ga_config& other)
+        :
+        Pc(other.Pc),
+        Pm(other.Pm),
+        number_of_generations(other.number_of_generations),
+        population_size(other.population_size),
+        r1(other.r1)
+    {
+    }
+
+    ga_config& operator=(const ga_config& other)
+    {
+        if (this == &other)
+            return *this;
+        Pc = other.Pc;
+        Pm = other.Pm;
+        number_of_generations = other.number_of_generations;
+        population_size = other.population_size;
+        r1 = other.r1;
+        return *this;
+    }
+};
 
 class ga_toolbox
 {
-    chromosome_representation* chromo = new binary_representation();
-    selection_method* selection = new tournament_selection_method();
-    crossover_method* crossover = new multipoint_crossover_method();
-    mutation_method* mutation = new binary_mutation_method();
-    replacement_method* replacement = new full_replacement_method();
+    chromosome_representation_enum chromo;
+    selection_method* selection;
+    crossover_method* crossover;
+    mutation_method* mutation;
+    replacement_method* replacement;
     std::function<double(const int&)> fitness_function = nullptr;
-    float Pc;
-    float Pm;
-    std::vector<chromosome_representation> population;
-    int number_of_generations;
-    int population_size;
+    std::function<bool(const chromosome_representation&)> feasibility = nullptr;
+    ga_config config;
 
-    bool is_feasible();
+    std::vector<chromosome_representation>* population;
+
+    bool is_feasible(const std::function<bool(const chromosome_representation&)>& feasibility);
     double measure_fitness(const int& sol) const;
 
 public:
-    ga_toolbox(chromosome_representation* c, int n_generations = 10, float Pc = 0.7,
-               float Pm = 0.01);
+    ga_toolbox(chromosome_representation_enum c, std::vector<chromosome_representation>* population,
+               const ga_config& config);
 
     void init_fitness_function(const std::function<double(const chromosome_representation&)>& fitness);
 
-    void set_chromosome_representation(chromosome_representation* c);
+    void set_chromosome_representation(chromosome_representation_enum c);
     void set_selection_method(selection_method* s);
     void set_crossover_method(crossover_method* x);
     void set_mutation_method(mutation_method* m);
@@ -47,7 +90,6 @@ public:
 
     ~ga_toolbox()
     {
-        delete chromo;
         delete selection;
         delete mutation;
         delete crossover;

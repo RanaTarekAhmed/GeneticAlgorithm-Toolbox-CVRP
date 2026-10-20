@@ -12,7 +12,11 @@ class floating_point_representation : public chromosome_representation
 {
 public:
     std::vector<float> chromosome;
-    void initialize_chromosome(const int& population_size) override;
+
+    floating_point_representation(const std::vector<float>& chromosome)
+        : chromosome(chromosome)
+    {
+    }
 };
 
 #endif //PROJECT_FLOATING_POINT_REPRESENTATION_H

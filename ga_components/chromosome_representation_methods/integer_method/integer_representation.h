@@ -12,7 +12,11 @@ class integer_representation : public chromosome_representation
 {
 public:
     std::vector<int> chromosome;
-    void initialize_chromosome(const int& population_size) override;
+
+    integer_representation(const std::vector<int>& chromosome)
+        : chromosome(chromosome)
+    {
+    }
 };
 
 #endif //PROJECT_INTEGER_REPRESENTATION_H

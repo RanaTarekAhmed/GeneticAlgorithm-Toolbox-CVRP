@@ -12,7 +12,6 @@ protected:
     std::random_device rd;
 
 public:
-    virtual void initialize_chromosome(const int& population_size) = 0;
     virtual ~chromosome_representation() = default;
 };
 
