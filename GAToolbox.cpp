@@ -43,7 +43,7 @@ void ga_toolbox::set_selection_method(selection_method* s)
     this->selection = s;
 }
 
-void ga_toolbox::set_crossover_method(crossover_method* x)
+void ga_toolbox::set_crossover_method(CrossoverStrategy* x)
 {
     if (x == nullptr)
     {

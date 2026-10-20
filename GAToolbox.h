@@ -5,7 +5,7 @@
 #include <vector>
 
 #include "ga_components\chromosome_representation_methods\chromosome_representation.h"
-#include "ga_components\crossover_methods\crossover_method.h"
+#include "ga_components\crossover_methods\CrossoverStrategy.h"
 #include "ga_components\mutation_methods\mutation_method.h"
 #include "ga_components\replacement_methods\replacement_method.h"
 #include "ga_components\selection_methods\selection_method.h"
@@ -64,7 +64,7 @@ class ga_toolbox
 {
     chromosome_representation_enum chromo;
     selection_method* selection;
-    crossover_method* crossover;
+    CrossoverStrategy* crossover;
     mutation_method* mutation;
     replacement_method* replacement;
     std::function<double(const int&)> fitness_function = nullptr;
@@ -84,7 +84,7 @@ public:
 
     void set_chromosome_representation(chromosome_representation_enum c);
     void set_selection_method(selection_method* s);
-    void set_crossover_method(crossover_method* x);
+    void set_crossover_method(CrossoverStrategy* x);
     void set_mutation_method(mutation_method* m);
     void set_replacement_method(replacement_method* r);
 
