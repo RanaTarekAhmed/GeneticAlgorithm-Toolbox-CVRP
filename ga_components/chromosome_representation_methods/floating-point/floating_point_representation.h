@@ -4,7 +4,7 @@
 
 #ifndef PROJECT_FLOATING_POINT_REPRESENTATION_H
 #define PROJECT_FLOATING_POINT_REPRESENTATION_H
-#include "ga_components\chromosome_representation\chromosome_representation.h"
+#include "ga_components\chromosome_representation_methods\chromosome_representation.h"
 
 class floating_point_representation:public chromosome_representation
 {

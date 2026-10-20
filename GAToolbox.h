@@ -5,8 +5,8 @@
 #include <random>
 #include <vector>
 
-#include "ga_components\chromosome_representation\chromosome_representation.h"
-#include "ga_components\chromosome_representation\binary\binary_representation.h"
+#include "ga_components\chromosome_representation_methods\chromosome_representation.h"
+#include "ga_components\chromosome_representation_methods\binary\binary_representation.h"
 #include "ga_components\crossover_methods\crossover_method.h"
 #include "ga_components\crossover_methods\multipoint_crossover\multipoint_crossover_method.h"
 #include "ga_components\mutation_methods\mutation_method.h"
