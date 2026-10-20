@@ -1,0 +1,41 @@
+# CLion
+.idea/
+
+# CMake generated files
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# Compiled files
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.exe
+*.out
+
+# CMake generated binaries and libraries
+*.app/
+
+# Debug and Release builds
+Debug/
+Release/
+build/
+build-*/
+
+# C/C++ IDE files
+.vscode/
+*.iml
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.log
+*.tmp
