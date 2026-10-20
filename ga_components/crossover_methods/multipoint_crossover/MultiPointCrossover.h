@@ -6,7 +6,7 @@
 #define CROSSOVER_MULTIPOINTCROSSOVER_H
 #include <set>
 
-#include "CrossoverStrategy.h"
+#include "../CrossoverStrategy.h"
 
 
 class MultiPointCrossover : public CrossoverStrategy {

@@ -4,7 +4,8 @@
 
 #ifndef CROSSOVER_ORDERCROSSOVER_H
 #define CROSSOVER_ORDERCROSSOVER_H
-#include "CrossoverStrategy.h"
+#include "../CrossoverStrategy.h"
+
 
 
 class OrderCrossover: public CrossoverStrategy {

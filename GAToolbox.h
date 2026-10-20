@@ -10,6 +10,13 @@
 #include "ga_components\replacement_methods\replacement_method.h"
 #include "ga_components\selection_methods\selection_method.h"
 
+// // for ahmed linux :)
+// #include "ga_components/chromosome_representation_methods/chromosome_representation.h"
+// #include "ga_components/crossover_methods/CrossoverStrategy.h"
+// #include "ga_components/mutation_methods/mutation_method.h"
+// #include "ga_components/replacement_methods/replacement_method.h"
+// #include "ga_components/selection_methods/selection_method.h"
+
 enum chromosome_representation_enum
 {
     binary,
