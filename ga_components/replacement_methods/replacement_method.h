@@ -12,7 +12,7 @@ template <typename T>
 class replacement_method
 {
 public:
-    virtual vector<Chromosome<T>> replace() = 0;
+    virtual vector<Chromosome<T>> replace(vector<Chromosome<T>>& offsprings) = 0;
     virtual ~replacement_method() = default;
 };
 
