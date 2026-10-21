@@ -11,7 +11,7 @@
 #include "ga_components/replacement_methods/replacement_method.h"
 #include "ga_components/selection_methods/selection_method.h"
 
-class ga_config
+struct ga_config
 {
     std::random_device rd;
     float Pc; // probability of the crossover
@@ -19,15 +19,17 @@ class ga_config
     int number_of_generations; // take it from user or init
     int population_size;
     int r1; // number of the crossover points
+    bool is_max;
 
-public:
-    ga_config(const float pc, const float pm, const int number_of_generations, const int population_size, const int r1)
+    ga_config(const float pc, const float pm, const int number_of_generations, const int population_size, const int r1,
+              const bool& is_max)
         :
         Pc(pc),
         Pm(pm),
         number_of_generations(number_of_generations),
         population_size(population_size),
-        r1(r1)
+        r1(r1),
+        is_max(is_max)
     {
     }
 
@@ -37,7 +39,8 @@ public:
         Pm(other.Pm),
         number_of_generations(other.number_of_generations),
         population_size(other.population_size),
-        r1(other.r1)
+        r1(other.r1),
+        is_max(other.is_max)
     {
     }
 
@@ -50,6 +53,7 @@ public:
         number_of_generations = other.number_of_generations;
         population_size = other.population_size;
         r1 = other.r1;
+        is_max = other.is_max;
         return *this;
     }
 };
@@ -69,18 +73,19 @@ class ga_toolbox
 
     std::vector<Chromosome<T>>* population;
 
-    bool is_feasible(Chromosome<T>& chromosome,const std::function<bool(const Chromosome<T>&)>& feasibility);
+    void init_feasibility_function(const std::function<bool(const Chromosome<T>&)>& feasibility_fn);
     double measure_fitness(const Chromosome<T>& chromosome) const;
 
 public:
     ga_toolbox(std::vector<Chromosome<T>>* population,
-        const ga_config& config);
+               const ga_config& config);
 
     void init_fitness_function(const std::function<double(const Chromosome<T>&)>& fitness);
     void set_selection_method(selection_method<T>* s);
     void set_crossover_method(CrossoverStrategy<T>* x);
     void set_mutation_method(mutation_method<T>* m);
     void set_replacement_method(replacement_method<T>* r);
+    void run() const;
 
     ~ga_toolbox()
     {

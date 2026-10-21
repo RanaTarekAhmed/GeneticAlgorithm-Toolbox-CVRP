@@ -5,8 +5,9 @@
 
 template <typename T>
 ga_toolbox<T>::ga_toolbox(std::vector<Chromosome<T>>* population,
-    const ga_config& config) : config(config), population(population),
-      selection(nullptr), crossover(nullptr), mutation(nullptr), replacement(nullptr)
+                          const ga_config& config) : config(config), population(population),
+                                                     selection(nullptr), crossover(nullptr), mutation(nullptr),
+                                                     replacement(nullptr)
 {
 }
 
@@ -21,9 +22,9 @@ double ga_toolbox<T>::measure_fitness(const Chromosome<T>& chromosome) const
 }
 
 template <typename T>
-bool ga_toolbox<T>::is_feasible(Chromosome<T>& chromosome, const function<bool(const Chromosome<T>&)>& feasibility)
+void ga_toolbox<T>::init_feasibility_function(const function<bool(const Chromosome<T>&)>& feasibility_fn)
 {
-    return feasibility(chromosome);
+    this->feasibility = feasibility_fn;
 }
 
 template <typename T>
@@ -74,4 +75,13 @@ void ga_toolbox<T>::set_replacement_method(replacement_method<T>* r)
     }
     delete this->replacement;
     this->replacement = r;
+}
+
+template <typename T>
+void ga_toolbox<T>::run() const
+{
+    while (config.number_of_generations)
+    {
+        // TODO: Write the algo of the GA
+    }
 }
