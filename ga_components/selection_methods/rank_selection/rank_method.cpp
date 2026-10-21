@@ -29,4 +29,5 @@ Chromosome<T> select(vector<Chromosome<T>>& population,const function<double(con
     {
         if (r<get<2>(wheel[i]) && r>=get<1>(wheel[i])) return get<0>(wheel[i]);
     }
+    return get<0>(wheel.back());
 }
