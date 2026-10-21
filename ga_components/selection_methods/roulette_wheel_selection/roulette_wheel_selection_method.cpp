@@ -5,6 +5,27 @@
 #include "roulette_wheel_selection_method.h"
 
 template <typename T>
-vector<Chromosome<T>> roulette_wheel_selection_method<T>::select()
+Chromosome<T> select(vector<Chromosome<T>>& population,const function<double(const Chromosome<T>&)>& fitness,bool mx)
 {
+    long double sumfitness=0;
+    vector<pair<Chromosome<T>,double>> ChromoFitness;
+    for (Chromosome<T> chromosome : population)
+    {
+        ChromoFitness.push_back({chromosome,fitness(chromosome)});
+        if (mx)sumfitness+=fitness(chromosome);
+        else sumfitness+=1/(fitness(chromosome)+1);
+    }
+    vector<tuple<Chromosome<T>,long double,long double>> wheel;
+    wheel.push_back({ChromoFitness[0].first,0,(mx?ChromoFitness[0].second:1/(ChromoFitness[0].second+1))/sumfitness});
+    for (int i=1;i<ChromoFitness.size();i++)
+    {
+        double f=(mx?ChromoFitness[i].second:1/(ChromoFitness[i].second+1));
+        wheel.push_back({ChromoFitness[i].first,get<2>(wheel[i - 1]),get<2>(wheel[i - 1])+f/sumfitness});
+    }
+    double r = (double)rand() / ((double)RAND_MAX+1);
+    for (int i=0;i<wheel.size();i++)
+    {
+        if (r<get<2>(wheel[i]) && r>=get<1>(wheel[i])) return get<0>(wheel[i]);
+    }
+    return get<0>(wheel.back());
 }
