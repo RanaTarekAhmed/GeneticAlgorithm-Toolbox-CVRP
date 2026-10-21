@@ -7,12 +7,13 @@
 
 #include "../chromosome_representation_methods/Chromosome.h"
 #include <vector>
+#include <functional>
 
 template <typename T>
 class selection_method
 {
 public:
-    virtual vector<Chromosome<T>> select() = 0;
+    virtual Chromosome<T> select(vector<Chromosome<T>>& population,const function<double(const Chromosome<T>&)>& fitness,bool mx) = 0;
     virtual ~selection_method() = default;
 };
 
