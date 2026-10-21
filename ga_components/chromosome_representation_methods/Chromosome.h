@@ -34,6 +34,11 @@ public:
     void set_fitness(double value) {
         fitness = value;
     }
+
+    bool operator==(const Chromosome<T>& other) const
+    {
+        return genes == other.genes;
+    }
 };
 
 #endif //GENETICALGORITHM_TOOLBOX_CHROMOSOME_H
