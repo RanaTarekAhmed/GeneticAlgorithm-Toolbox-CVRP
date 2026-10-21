@@ -10,7 +10,7 @@ template <typename T>
 class rank_selection_method : public selection_method<T>
 {
 public:
-    vector<Chromosome<T>> select() override;
+    Chromosome<T> select(vector<Chromosome<T>>& population,const function<double(const Chromosome<T>&)>& fitness,bool mx) override;
 };
 
 #endif //PROJECT_RANK_SELECTION_METHOD_H
