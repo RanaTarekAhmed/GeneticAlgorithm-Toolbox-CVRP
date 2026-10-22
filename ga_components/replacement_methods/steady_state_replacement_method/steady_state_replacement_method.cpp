@@ -4,10 +4,26 @@
 
 #include "steady_state_replacement_method.h"
 #include <algorithm>
+#include <stdexcept>
 
 template <typename T>
-vector<Chromosome<T>> steady_state_replacement_method<T>::replace(vector<Chromosome<T>>& offsprings,vector<Chromosome<T>>& parents,vector<Chromosome<T>>& population)
+int steady_state_replacement_method<T>::getRequiredNumOffspring(int populationSize) const
 {
+    if (populationSize < 0)
+        throw invalid_argument("Invalid population or offspring count.");
+
+    return min(populationSize, offspring_count);
+}
+
+
+template <typename T>
+vector<Chromosome<T>> steady_state_replacement_method<T>::replace(const vector<Chromosome<T>>& offsprings,const vector<Chromosome<T>>& population,
+    const vector<Chromosome<T>>& parents) const{
+    if (offsprings.size() > population.size())
+        throw invalid_argument("Too many offspring.");
+    if (parents.size() < offsprings.size())
+        throw invalid_argument("Not enough parents for replacement.");
+
     vector<Chromosome<T>> result,deleted;
     for (int i = 0; i < offsprings.size(); i++)
     {

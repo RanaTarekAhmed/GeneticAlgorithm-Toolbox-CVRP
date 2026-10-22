@@ -1,9 +1,30 @@
 
 #include "elitist_replacement_method.h"
 
+#include <stdexcept>
+
 template <typename T>
-vector<Chromosome<T>> elitist_replacement_method<T>::replace(vector<Chromosome<T>>& offsprings,vector<Chromosome<T>>& population,const function<double(const Chromosome<T>&)>& fitness,int mx,int k)
+int elitist_replacement_method<T>::getRequiredNumOffspring(int populationSize) const
 {
+    if (populationSize < 0 || k < 0 || k > populationSize)
+        throw invalid_argument("Invalid population size or elite count.");
+    return populationSize - k;
+}
+
+template <typename T>
+vector<Chromosome<T>>
+elitist_replacement_method<T>::replace(const vector<Chromosome<T>>& offsprings,const vector<Chromosome<T>>& population,
+    const vector<Chromosome<T>>& parents) const
+{
+    if (!fitness)
+        throw invalid_argument("Fitness function is required.");
+
+    if (k < 0 || k > population.size())
+        throw invalid_argument("Invalid elite count.");
+
+    if (offsprings.size() != population.size() - k)
+        throw invalid_argument("Incorrect offspring count.");
+
     vector<Chromosome<T>> result;
     for (int i = 0; i < offsprings.size(); i++)
     {

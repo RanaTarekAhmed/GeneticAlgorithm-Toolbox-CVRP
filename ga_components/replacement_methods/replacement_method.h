@@ -7,12 +7,17 @@
 
 #include "../chromosome_representation_methods/Chromosome.h"
 #include <vector>
+using namespace std;
 
 template <typename T>
 class replacement_method
 {
 public:
-    virtual vector<Chromosome<T>> replace(vector<Chromosome<T>>& offsprings) = 0;
+    virtual int getRequiredNumOffspring(int populationSize) const = 0;
+
+    virtual vector<Chromosome<T>> replace(const vector<Chromosome<T>>& offsprings,const vector<Chromosome<T>>& population,
+        const vector<Chromosome<T>>& parents) const = 0;
+
     virtual ~replacement_method() = default;
 };
 
