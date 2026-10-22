@@ -4,7 +4,7 @@
 #include <functional>
 #include <vector>
 #include <random>
-
+#include <stdexcept>
 #include "ga_components/chromosome_representation_methods/Chromosome.h"
 #include "ga_components/crossover_methods/CrossoverStrategy.h"
 #include "ga_components/mutation_methods/mutation_method.h"
@@ -31,6 +31,12 @@ struct ga_config
         r1(r1),
         is_max(is_max)
     {
+        if (Pm < 0.001f || Pm > 0.1f)
+        {
+            throw std::invalid_argument(
+                "Pm must be between 0.001 and 0.1."
+            );
+        }
     }
 
     ga_config(const ga_config& other)

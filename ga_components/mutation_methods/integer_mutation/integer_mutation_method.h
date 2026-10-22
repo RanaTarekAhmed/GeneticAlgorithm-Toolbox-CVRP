@@ -7,10 +7,15 @@
 #include "../mutation_method.h"
 #include "../../chromosome_representation_methods/Chromosome.h"
 
-class integer_mutation_method : public mutation_method<int>
-{
+class integer_mutation_method : public mutation_method<int> {
+    double Pm;
+
 public:
-    void mutate(Chromosome<int> &chromosome) override;
+    explicit integer_mutation_method(const double pm = 0.1)
+        : Pm(pm)
+    {
+    }
+    void mutate(Chromosome<int>& chromosome) override;
 };
 
 #endif //PROJECT_INTEGER_MUTATION_METHOD_H
