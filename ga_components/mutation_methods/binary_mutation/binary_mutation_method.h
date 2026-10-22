@@ -6,14 +6,7 @@
 
 class binary_mutation_method : public mutation_method<bool>
 {
-    double Pm;
-
 public:
-    explicit binary_mutation_method(const double pm = 0.1)
-        : Pm(pm)
-    {
-    }
-
     void mutate(Chromosome<bool>& chromosome) override;
 };
 

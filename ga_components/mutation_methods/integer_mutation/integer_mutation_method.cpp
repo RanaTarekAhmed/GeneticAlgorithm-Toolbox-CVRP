@@ -11,24 +11,15 @@ void integer_mutation_method::mutate(Chromosome<int>& chromosome)
     if (genes.size() < 2)
         return;
 
-    static std::uniform_real_distribution<double> probability_distribution(0.0, 1.0);
+    std::uniform_int_distribution<int> position_distribution(0, static_cast<int>(genes.size()) - 1);
+    int first_position = position_distribution(random_generator);
+    int second_position = position_distribution(random_generator);
 
-    if (probability_distribution(random_generator) <= Pm)
+    while (first_position == second_position)
     {
-        std::uniform_int_distribution<int> position_distribution(
-            0, static_cast<int>(genes.size()) - 1
-        );
-
-        int first_position = position_distribution(random_generator);
-        int second_position = position_distribution(random_generator);
-
-        while (first_position == second_position)
-        {
-            second_position = position_distribution(random_generator);
-        }
-
-        const int temp = genes[first_position];
-        genes[first_position] = genes[second_position];
-        genes[second_position] = temp;
+        second_position = position_distribution(random_generator);
     }
+    const int temp = genes[first_position];
+    genes[first_position] = genes[second_position];
+    genes[second_position] = temp;
 }

@@ -24,24 +24,19 @@ void floating_mutation_method::mutate(Chromosome<double>& chromosome)
 
     for (int i = 0; i < chromosome.size(); i++)
     {
-        double mutation_probability = probability_distribution(random_generator);
+        double delta_L = genes[i] - lower_bounds[i];
+        double delta_U = upper_bounds[i] - genes[i];
 
-        if (mutation_probability <= Pm)
-        {
-            double delta_L = genes[i] - lower_bounds[i];
-            double delta_U = upper_bounds[i] - genes[i];
+        double r1 = probability_distribution(random_generator);
+        double delta;
 
-            double r1 = probability_distribution(random_generator);
-            double delta;
+        if (r1 <= 0.5) delta = delta_L;
+        else delta = delta_U;
 
-            if (r1 <= 0.5) delta = delta_L;
-            else delta = delta_U;
+        std::uniform_real_distribution<double> change_distribution(0.0, delta);
+        double r2 = change_distribution(random_generator);
 
-            std::uniform_real_distribution<double> change_distribution(0.0, delta);
-            double r2 = change_distribution(random_generator);
-
-            if (r1 <= 0.5) genes[i] = genes[i] - r2;
-            else genes[i] = genes[i] + r2;
-        }
+        if (r1 <= 0.5) genes[i] = genes[i] - r2;
+        else genes[i] = genes[i] + r2;
     }
 }

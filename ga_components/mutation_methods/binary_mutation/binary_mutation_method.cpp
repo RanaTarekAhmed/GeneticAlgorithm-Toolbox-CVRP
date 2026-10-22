@@ -11,11 +11,6 @@ void binary_mutation_method::mutate(Chromosome<bool>& chromosome)
 
     for (int i = 0; i < chromosome.size(); i++)
     {
-        double ri = random_probability(random_number_generator);
-
-        if (ri <= Pm)
-        {
-            genes[i] = !genes[i];
-        }
+        genes[i] = !genes[i];
     }
 }

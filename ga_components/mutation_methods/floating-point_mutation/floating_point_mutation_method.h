@@ -7,17 +7,15 @@
 
 class floating_mutation_method : public mutation_method<double>
 {
-    double Pm;
     std::vector<double> lower_bounds;
     std::vector<double> upper_bounds;
 
 public:
     floating_mutation_method(
         const std::vector<double>& lb,
-        const std::vector<double>& ub,
-        const double pm = 0.1
+        const std::vector<double>& ub
     )
-        : Pm(pm), lower_bounds(lb), upper_bounds(ub)
+        : lower_bounds(lb), upper_bounds(ub)
     {
         if (lower_bounds.size() != upper_bounds.size())
         {
