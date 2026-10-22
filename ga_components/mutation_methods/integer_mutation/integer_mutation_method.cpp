@@ -4,6 +4,7 @@
 static std::random_device random_device_generator;
 static std::mt19937 random_generator(random_device_generator());
 
+//swap mutation permutation
 void integer_mutation_method::mutate(Chromosome<int>& chromosome)
 {
     vector<int>& genes = chromosome.get_genes();

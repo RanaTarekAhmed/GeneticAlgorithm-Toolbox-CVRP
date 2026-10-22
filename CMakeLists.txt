@@ -27,4 +27,5 @@ add_executable(GeneticAlgorithm_Toolbox
         ga_components/replacement_methods/steady_state_replacement_method/steady_state_replacement_method.cpp
         ga_components/replacement_methods/elitist_replacement_method/elitist_replacement_method.h
         ga_components/replacement_methods/elitist_replacement_method/elitist_replacement_method.cpp
+        ga_components/selection_methods/rank_selection/rank_method.cpp
 )
