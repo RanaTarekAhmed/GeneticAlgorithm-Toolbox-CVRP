@@ -25,7 +25,7 @@ struct CVRPData
 struct CVRPSolution
 {
     bool feasible = false;
-    long long total_distance = 0;
+    double total_distance = 0;
 
     // Each route includes the depot at the beginning and end.
     vector<vector<int>> routes;
