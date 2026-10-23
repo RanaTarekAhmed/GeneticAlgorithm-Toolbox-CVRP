@@ -27,7 +27,7 @@ struct ga_config
     double target_fitness;
 
     ga_config(
-        float pc = .8,
+        float pc = .7,
         float pm = .1,
         int number_of_generations = 300,
         int population_size = 100,

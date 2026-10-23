@@ -262,7 +262,7 @@ int main()
         const int generations = 500;
         const int numberOfRuns = 3;
 
-        const float crossoverProbability = 0.85f;
+        const float crossoverProbability = 0.7f;
         const float mutationProbability = 0.1f;
 
         vector<Experiment> experiments;
