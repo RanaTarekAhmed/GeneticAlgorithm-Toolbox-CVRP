@@ -49,23 +49,29 @@ vector<Chromosome<T>> MultiPointCrossover<T>::makeCrossover(const Chromosome<T>&
 
     set<int> positions = generatePosition(p1.size(), r);
     vector<Chromosome<T>> result;
+    Chromosome<T> parent1 = p1;
+    Chromosome<T> parent2 = p2;
 
     for (int i = 0; i < 2; i++) {
         vector<T> child;
 
         bool replaced = false;
-        for (int j = 0; j < p1.size(); j++) {
+        for (int j = 0; j < parent1.size(); j++) {
             if (positions.find(j) != positions.end()) {
                 replaced = !replaced;
             }
             if (!replaced) {
-                child.push_back(p1.get_genes()[j]);
+                child.push_back(parent1.get_genes()[j]);
             } else {
-                child.push_back(p2.get_genes()[j]);
+                child.push_back(parent2.get_genes()[j]);
             }
         }
-        swap(p1, p2);
         result.push_back(Chromosome<T>(child));
+        swap(parent1, parent2);
     }
     return result;
 }
+
+template class MultiPointCrossover<int>;
+template class MultiPointCrossover<bool>;
+template class MultiPointCrossover<double>;

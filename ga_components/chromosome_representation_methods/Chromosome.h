@@ -27,6 +27,10 @@ public:
         return genes.size();
     }
 
+    bool empty() const {
+        return genes.empty();
+    }
+
     double get_fitness() const {
         return fitness;
     }

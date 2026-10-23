@@ -6,7 +6,7 @@
 #include <iostream>
 #include <random>
 #include <vector>
-
+#include <bits/stdc++.h>
 #include <set>
 using namespace std;
 
@@ -45,31 +45,37 @@ vector<Chromosome<T>> OrderCrossover<T>::makeCrossover(const Chromosome<T>& p1,c
     }
     pair<int, int> positions = generatePosition(p1.size());
     vector<Chromosome<T>> result;
+    Chromosome<T> parent1 = p1;
+    Chromosome<T> parent2 = p2;
 
     for (int i = 0; i < 2; i++) {
-        vector<T> child(p1.size());
+        vector<T> child(parent1.size());
 
         set<T> s;
         // Put the same window from parent to child
         for (int j = positions.first; j <= positions.second; j++) {
-            child[j] = p1.get_genes()[j];
-            s.insert(p1.get_genes()[j]);
+            child[j] = parent1.get_genes()[j];
+            s.insert(parent1.get_genes()[j]);
         }
 
-        int j = (positions.second + 1) % p2.size();
+        int j = (positions.second + 1) % parent2.size();
         int k = j;
 
-        while (s.size() < p2.size()) {
-            if (!s.contains(p2.get_genes()[j])) {
-                child[k] = p2.get_genes()[j];
-                s.insert(p2.get_genes()[j]);
+        while (s.size() < parent2.size()) {
+            if (!s.contains(parent2.get_genes()[j])) {
+                child[k] = parent2.get_genes()[j];
+                s.insert(parent2.get_genes()[j]);
                 k = (k + 1) % child.size();
             }
 
-            j = (j + 1) % p2.size();
+            j = (j + 1) % parent2.size();
         }
         result.push_back(Chromosome<T>(child));
-        swap(p1, p2);
+        swap(parent1, parent2);
     }
     return result;
 }
+
+template class OrderCrossover<int>;
+template class OrderCrossover<bool>;
+template class OrderCrossover<double>;
