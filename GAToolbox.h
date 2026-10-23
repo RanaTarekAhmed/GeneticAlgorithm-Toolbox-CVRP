@@ -18,7 +18,7 @@ struct ga_config
     float Pm; // Probability of mutation, controlled by ga_toolbox::run().
     int number_of_generations;
     int population_size;
-    int r1; // Number of crossover points; used by crossover implementations if applicable.
+    int r1; // Number of crossover points used by crossover implementations if applicable.
     bool is_max;
     // Stop after this many consecutive generations without improvement.
     int max_no_improvement;
@@ -27,12 +27,12 @@ struct ga_config
     double target_fitness;
 
     ga_config(
-        float pc,
-        float pm,
-        int number_of_generations,
-        int population_size,
-        int r1,
-        bool is_max,
+        float pc = .8,
+        float pm = .1,
+        int number_of_generations = 300,
+        int population_size = 100,
+        int r1 = 3,
+        bool is_max = true,
         int max_no_improvement = 50,
         bool use_target_fitness = false,
         double target_fitness = 0.0
