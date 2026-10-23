@@ -14,11 +14,10 @@ template <typename T>
 class elitist_replacement_method : public replacement_method<T>
 {
     int k;
-    const function<double(const Chromosome<T>&)>& fitness;
     bool mx;
 public:
-    elitist_replacement_method(const function<double(const Chromosome<T>&)>& fitness,bool mx = true,int eliteCount = 1)
-        : k(eliteCount),fitness(fitness),mx(mx)
+    elitist_replacement_method(bool mx = true,int eliteCount = 1)
+        : k(eliteCount),mx(mx)
     {
         if (k <= 0)
             throw invalid_argument("Elite count must be positive.");

@@ -99,7 +99,7 @@ Chromosome<T> ga_toolbox<T>::select_parent()
     if (!fitness_function)
         throw runtime_error("Fitness function is not initialized.");
 
-    return selection->select(*population,fitness_function,config.is_max);
+    return selection->select(*population,config.is_max);
 }
 
 template <typename T>
@@ -221,8 +221,8 @@ Chromosome<T> ga_toolbox<T>::run()
                 );
 
             // Select two parents.
-            Chromosome<T> parent1 = selection->select(*population, fitness_function, config.is_max);
-            Chromosome<T> parent2 = selection->select(*population, fitness_function, config.is_max);
+            Chromosome<T> parent1 = selection->select(*population,  config.is_max);
+            Chromosome<T> parent2 = selection->select(*population,  config.is_max);
             vector<Chromosome<T>> children;
 
             // Apply crossover with probability Pc.
@@ -301,3 +301,8 @@ Chromosome<T> ga_toolbox<T>::run()
 
     return best_solution;
 }
+
+
+template class ga_toolbox<int>;
+template class ga_toolbox<bool>;
+template class ga_toolbox<double>;

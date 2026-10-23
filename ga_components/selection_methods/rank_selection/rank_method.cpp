@@ -8,12 +8,12 @@
 #include "rank_selection_method.h"
 
 template <typename T>
-Chromosome<T> select(vector<Chromosome<T>>& population,const function<double(const Chromosome<T>&)>& fitness,bool mx)
+Chromosome<T> rank_selection_method<T> :: select(vector<Chromosome<T>>& population,bool mx)
 {
     vector<pair<Chromosome<T>,double>> ChromoFitness;
     for (Chromosome<T> chromosome : population)
     {
-        ChromoFitness.push_back({chromosome,fitness(chromosome)});
+        ChromoFitness.push_back({chromosome,chromosome.get_fitness()});
     }
     if (mx)sort(ChromoFitness.begin(),ChromoFitness.end(),[](auto& a,auto& b){return a.second > b.second;});
     else sort(ChromoFitness.begin(),ChromoFitness.end(),[](auto& a,auto& b){return a.second < b.second;});
@@ -31,3 +31,7 @@ Chromosome<T> select(vector<Chromosome<T>>& population,const function<double(con
     }
     return get<0>(wheel.back());
 }
+
+template class rank_selection_method<int>;
+template class rank_selection_method<bool>;
+template class rank_selection_method<double>;

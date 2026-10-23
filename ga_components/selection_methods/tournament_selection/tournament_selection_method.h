@@ -12,7 +12,7 @@ template <typename T>
 class tournament_selection_method:public selection_method<T>
 {
 public:
-    Chromosome<T> select(vector<Chromosome<T>>& population,const function<double(const Chromosome<T>&)>& fitness,bool mx)override;
+    Chromosome<T> select(vector<Chromosome<T>>& population,bool mx)override;
 };
 
 #endif //PROJECT_TOURNAMENT_SELECTION_METHOD_H

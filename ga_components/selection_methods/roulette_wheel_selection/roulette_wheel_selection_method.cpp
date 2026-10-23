@@ -5,15 +5,15 @@
 #include "roulette_wheel_selection_method.h"
 
 template <typename T>
-Chromosome<T> select(vector<Chromosome<T>>& population,const function<double(const Chromosome<T>&)>& fitness,bool mx)
+Chromosome<T> roulette_wheel_selection_method<T> :: select (vector<Chromosome<T>>& population,bool mx)
 {
     long double sumfitness=0;
     vector<pair<Chromosome<T>,double>> ChromoFitness;
     for (Chromosome<T> chromosome : population)
     {
-        ChromoFitness.push_back({chromosome,fitness(chromosome)});
-        if (mx)sumfitness+=fitness(chromosome);
-        else sumfitness+=1/(fitness(chromosome)+1);
+        ChromoFitness.push_back({chromosome,chromosome.get_fitness()});
+        if (mx)sumfitness+=chromosome.get_fitness();
+        else sumfitness+=1/(chromosome.get_fitness()+1);
     }
     vector<tuple<Chromosome<T>,long double,long double>> wheel;
     wheel.push_back({ChromoFitness[0].first,0,(mx?ChromoFitness[0].second:1/(ChromoFitness[0].second+1))/sumfitness});
@@ -29,3 +29,7 @@ Chromosome<T> select(vector<Chromosome<T>>& population,const function<double(con
     }
     return get<0>(wheel.back());
 }
+
+template class roulette_wheel_selection_method<int>;
+template class roulette_wheel_selection_method<bool>;
+template class roulette_wheel_selection_method<double>;

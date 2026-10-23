@@ -31,3 +31,7 @@ generational_replacement_method<T>::replace(const vector<Chromosome<T>>& offspri
     }
     return offsprings;
 }
+
+template class generational_replacement_method<int>;
+template class generational_replacement_method<bool>;
+template class generational_replacement_method<double>;

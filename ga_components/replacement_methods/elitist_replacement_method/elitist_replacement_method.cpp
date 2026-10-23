@@ -12,12 +12,9 @@ int elitist_replacement_method<T>::getRequiredNumOffspring(int populationSize) c
 }
 
 template <typename T>
-vector<Chromosome<T>>
-elitist_replacement_method<T>::replace(const vector<Chromosome<T>>& offsprings,const vector<Chromosome<T>>& population,
+vector<Chromosome<T>> elitist_replacement_method<T>::replace(const vector<Chromosome<T>>& offsprings,const vector<Chromosome<T>>& population,
     const vector<Chromosome<T>>& parents) const
 {
-    if (!fitness)
-        throw invalid_argument("Fitness function is required.");
 
     if (k < 0 || k > population.size())
         throw invalid_argument("Invalid elite count.");
@@ -33,7 +30,7 @@ elitist_replacement_method<T>::replace(const vector<Chromosome<T>>& offsprings,c
     vector<pair<Chromosome<T>,double>> fitnessChromo;
     for (int i = 0; i < population.size(); i++)
     {
-        fitnessChromo.push_back({population[i],fitness(population[i])});
+        fitnessChromo.push_back({population[i],population[i].get_fitness()});
     }
     if(mx) sort(fitnessChromo.begin(),fitnessChromo.end(),[](auto& a,auto& b){return a.second>b.second;});
     else sort(fitnessChromo.begin(),fitnessChromo.end(),[](auto& a,auto& b){return a.second<b.second;});
@@ -43,3 +40,7 @@ elitist_replacement_method<T>::replace(const vector<Chromosome<T>>& offsprings,c
     }
     return result;
 }
+
+template class elitist_replacement_method<int>;
+template class elitist_replacement_method<bool>;
+template class elitist_replacement_method<double>;

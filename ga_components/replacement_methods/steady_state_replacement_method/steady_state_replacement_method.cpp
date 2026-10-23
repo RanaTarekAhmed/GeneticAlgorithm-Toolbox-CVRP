@@ -52,3 +52,7 @@ vector<Chromosome<T>> steady_state_replacement_method<T>::replace(const vector<C
     }
     return result;
 }
+
+template class steady_state_replacement_method<int>;
+template class steady_state_replacement_method<bool>;
+template class steady_state_replacement_method<double>;
