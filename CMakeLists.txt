@@ -28,4 +28,7 @@ add_executable(GeneticAlgorithm_Toolbox
         ga_components/replacement_methods/elitist_replacement_method/elitist_replacement_method.h
         ga_components/replacement_methods/elitist_replacement_method/elitist_replacement_method.cpp
         ga_components/selection_methods/rank_selection/rank_method.cpp
+        ga_components/cvrp/CVRPData.h
+        ga_components/cvrp/CVRPDecoder.h
+        ga_components/cvrp/CVRPDecoder.cpp
 )
