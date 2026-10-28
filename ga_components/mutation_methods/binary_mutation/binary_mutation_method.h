@@ -7,7 +7,7 @@
 class binary_mutation_method : public mutation_method<bool>
 {
 public:
-    void mutate(Chromosome<bool>& chromosome) override;
+    void mutate(Chromosome<bool>& chromosome, double Pm) override;
 };
 
 #endif // PROJECT_BINARY_MUTATION_METHOD_H

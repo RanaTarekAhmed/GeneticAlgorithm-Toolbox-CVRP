@@ -11,7 +11,7 @@
 class CVRPDecoder
 {
 public:
-    explicit CVRPDecoder(const CVRPData& data);
+    CVRPDecoder(const CVRPData& data);
 
     CVRPSolution decode(const std::vector<int>& chromosome) const;
 

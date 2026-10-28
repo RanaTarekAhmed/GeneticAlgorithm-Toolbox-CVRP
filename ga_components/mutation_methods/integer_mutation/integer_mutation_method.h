@@ -9,7 +9,7 @@
 
 class integer_mutation_method : public mutation_method<int> {
 public:
-    void mutate(Chromosome<int>& chromosome) override;
+    void mutate(Chromosome<int>& chromosome , double Pm) override;
 };
 
 #endif //PROJECT_INTEGER_MUTATION_METHOD_H

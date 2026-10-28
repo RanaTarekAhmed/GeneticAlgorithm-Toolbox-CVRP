@@ -35,7 +35,7 @@ public:
         }
     }
 
-    void mutate(Chromosome<double>& chromosome) override;
+    void mutate(Chromosome<double>& chromosome , double Pm) override;
 };
 
 #endif

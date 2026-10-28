@@ -120,8 +120,7 @@ void ga_toolbox<T>::apply_mutation(Chromosome<T>& chromosome)
     if (!mutation)
         throw runtime_error("Mutation method is not initialized.");
 
-    if (probability(generator) < config.Pm)
-        mutation->mutate(chromosome);
+    mutation->mutate(chromosome,config.Pm);
 }
 
 template <typename T>
@@ -240,8 +239,8 @@ Chromosome<T> ga_toolbox<T>::run()
             for (int i = 0;i < children.size() && offspring.size() < required;++i)
             {
                 Chromosome<T> child = children[i];
-                if (probability(generator) < config.Pm)
-                    mutation->mutate(child);
+
+                mutation->mutate(child,config.Pm);
 
                 // Reject infeasible offspring.
                 if (feasibility && !feasibility(child))
