@@ -39,8 +39,8 @@ vector<Chromosome<T>> OrderCrossover<T>::makeCrossover(const Chromosome<T>& p1,c
         throw invalid_argument("Both parents must have the same size");
     }
 
-    if (p1.size() < 2 ) {
-        throw invalid_argument("Chromosomes must have at least two elements");
+    if (p1.size() < 3 ) {
+        throw invalid_argument("Chromosomes must have at least three genes");
     }
     pair<int, int> positions = generatePosition(p1.size());
     vector<Chromosome<T>> result;

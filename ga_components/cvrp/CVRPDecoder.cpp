@@ -1,5 +1,4 @@
 #include "CVRPDecoder.h"
-#include <bits/stdc++.h>
 #include <functional>
 
 using namespace std;
