@@ -1,6 +1,6 @@
 #include "CVRPDecoder.h"
 #include <functional>
-
+#include <stdexcept>
 using namespace std;
 
 CVRPDecoder::CVRPDecoder(const CVRPData& data)
