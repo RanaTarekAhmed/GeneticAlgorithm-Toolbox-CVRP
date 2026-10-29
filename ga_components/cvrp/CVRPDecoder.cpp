@@ -96,7 +96,6 @@ CVRPSolution CVRPDecoder::decode(const vector<int>& chromosome) const
 
     // Prefix sums for demands.
     vector<long long> prefixDemand(n + 1, 0);
-
     for (int i = 0; i < n; ++i)
     {
         prefixDemand[i + 1] = prefixDemand[i] + data.demands[chromosome[i]];
@@ -132,7 +131,10 @@ CVRPSolution CVRPDecoder::decode(const vector<int>& chromosome) const
     vector<vector<long long>> memo(K + 1, vector<long long>(n + 1, -1));
 
     vector<vector<int>> choice(K + 1, vector<int>(n + 1, -1));
-
+    // k = 3 , n = 10;
+    // choice[3][10] = 7;
+    // choice[2][6] = 4;
+    // choice[1][3] = 1;
     function<long long(int, int)> solve = [&](int k, int i) -> long long
     {
         if (i == 0)
@@ -142,10 +144,12 @@ CVRPSolution CVRPDecoder::decode(const vector<int>& chromosome) const
             return INF;
 
         if (memo[k][i] != -1) return memo[k][i];
-
+        //solve(3,10);
+        //solve(2,10);
         long long bestCost = solve(k - 1, i);
         int bestStart = -1;
-
+        //[1,2,3,4,5,6,7,8,9,10]
+        //[1,3,6,10,15,21,28,36,45,55]
         for (int j = i - 1; j >= 0; --j)
         {
             long long demand = prefixDemand[i] - prefixDemand[j];
@@ -180,7 +184,8 @@ CVRPSolution CVRPDecoder::decode(const vector<int>& chromosome) const
     solution.total_distance = bestCost;
 
     int i = n;
-
+    //[1,2,3,4,5,6,7,8,9,10]
+    //[1,3,6,10,15,21,28,36,45,55]
     for (int k = K; k >= 1 && i > 0; --k)
     {
         int j = choice[k][i];

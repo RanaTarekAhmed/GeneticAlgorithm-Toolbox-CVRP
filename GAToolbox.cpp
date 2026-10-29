@@ -108,7 +108,7 @@ vector<Chromosome<T>> ga_toolbox<T>::apply_crossover(const Chromosome<T>& parent
     if (!crossover)
         throw runtime_error("Crossover method is not initialized.");
 
-    if (probability(generator) < config.Pc)
+    if (probability(generator) <= config.Pc)
         return crossover->makeCrossover(parent1, parent2);
 
     return {parent1, parent2};
@@ -225,7 +225,7 @@ Chromosome<T> ga_toolbox<T>::run()
             vector<Chromosome<T>> children;
 
             // Apply crossover with probability Pc.
-            if (probability(generator) < config.Pc)
+            if (probability(generator) <= config.Pc)
             {
                 children = crossover->makeCrossover(parent1, parent2);
             }

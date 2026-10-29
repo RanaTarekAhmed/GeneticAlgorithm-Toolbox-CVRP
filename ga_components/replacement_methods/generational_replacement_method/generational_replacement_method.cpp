@@ -24,10 +24,7 @@ generational_replacement_method<T>::replace(const vector<Chromosome<T>>& offspri
 {
     if (offsprings.size() != population.size())
     {
-        throw invalid_argument(
-            "Generational replacement requires offspring count "
-            "to equal population size."
-        );
+        throw invalid_argument("Generational replacement requires offspring count to equal population size.");
     }
     return offsprings;
 }
